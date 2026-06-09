@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>J | Разработка премиальных сайтов</title>
+    <!-- Подключение шрифта Inter для современного стиля -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome 6 (бесплатные иконки) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            color: #1f2937;
+            background: linear-gradient(145deg, #f8fafc 0%, #f1f5f9 100%);
+            scroll-behavior: smooth;
+        }
+
+        /* Кастомный скролл */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 10px;
+        }
+
+        /* Хедер — стеклянный эффект */
+        header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.15);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            gap: 2rem;
+            padding: 1rem 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.5rem 0;
+            color: #1e293b;
+            transition: all 0.2s ease;
+            position: relative;
+            letter-spacing: -0.2px;
+        }
+
+        nav a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2.5px;
+            background: linear-gradient(90deg, #3b82f6, #2563eb);
+            transition: width 0.25s ease;
+            border-radius: 2px;
+        }
+
+        nav a:hover:after,
+        nav a.active:after {
+            width: 100%;
+        }
+
+        nav a.active {
+            color: #2563eb;
+            background: transparent;
+        }
+
+        /* Базовые секции */
+        section {
+            padding: 60px 0;
+            min-height: auto;
+            animation: fadeUp 0.5s ease-out;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e293b, #2563eb);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            color: #4b5563;
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            border-left: 3px solid #3b82f6;
+            padding-left: 1rem;
+        }
+
+        /* Карточки услуг — премиум стиль */
+        .services {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            padding: 2rem 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-item {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 1.5rem;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eef2ff;
+        }
+
+        .service-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 30px -12px rgba(37, 99, 235, 0.15);
+            border-color: #b9d0ff;
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: #3b82f6;
+            margin-bottom: 1.2rem;
+        }
+
+        .service-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .service-item p {
+            color: #4b5563;
+        }
+
+        /* ПОРТФОЛИО — грид с эффектами */
+        .portfolio {
+            padding: 2rem 0;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .portfolio-card {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: all 0.35s ease;
+            box-shadow: 0 12px 25px -8px rgba(0, 0, 0, 0.07);
+            cursor: pointer;
+        }
+
+        .portfolio-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.2);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .portfolio-card:hover .portfolio-img {
+            transform: scale(1.03);
+        }
+
+        .portfolio-info {
+            padding: 1.5rem;
+        }
+
+        .portfolio-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .portfolio-badge {
+            background: #eef2ff;
+            color: #2563eb;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+        }
+
+        /* БЛОК ОТЗЫВОВ — галерея лиц */
+        .reviews {
+            text-align: center;
+            background: linear-gradient(125deg, #ffffff, #fef9f0);
+            border-radius: 2rem;
+            padding: 2rem 1.5rem;
+        }
+
+        .reviews-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2.5rem 0 1rem;
+        }
+
+        .review-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.2rem 1.2rem 1.5rem;
+            max-width: 220px;
+            transition: all 0.3s;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f1f5f9;
+        }
+
+        .review-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .review-photo {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 15px 25px -8px rgba(0, 0, 0, 0.2);
+            border: 3px solid white;
+            outline: 2px solid #3b82f6;
+            transition: 0.2s;
+        }
+
+        .review-name {
+            margin-top: 1rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .review-text {
+            font-size: 0.85rem;
+            color: #475569;
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        /* Контактная секция с градиентом */
+        .contact {
+            background: linear-gradient(120deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 2rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            color: white;
+            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact h2 {
+            background: linear-gradient(135deg, #f0f9ff, #bfdbfe);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.75rem;
+        }
+
+        .contact p {
+            color: #cbd5e1;
+            margin-bottom: 1.8rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-btn {
+            background: #3b82f6;
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 60px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.25s;
+            box-shadow: 0 8px 18px rgba(59, 130, 246, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-btn:hover {
+            background: #2563eb;
+            transform: scale(1.02);
+            box-shadow: 0 14px 26px rgba(37, 99, 235, 0.4);
+        }
+
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* Адаптивность для планшетов и мобильных */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 0.8rem;
+                flex-wrap: wrap;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            section {
+                padding: 40px 0;
+            }
+
+            .service-grid,
+            .portfolio-grid {
+                gap: 1.2rem;
+            }
+
+            .review-card {
+                max-width: 180px;
+            }
+
+            .review-photo {
+                width: 90px;
+                height: 90px;
+            }
+        }
+
+        /* анимация для активного таба */
+        .hidden-section {
+            display: none;
+        }
+
+        .visible-section {
+            display: block;
+        }
+
+        /* нестандартные дополнения */
+        .highlight {
+            background: linear-gradient(120deg, #d9f0ff, #ffffff);
+        }
+
+        i.fa,
+        i.far,
+        i.fas {
+            margin-right: 6px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <ul>
+                    <li><a href="#services" class="active"><i class="fas fa-cogs"></i> Услуги</a></li>
+                    <li><a href="#portfolio"><i class="fas fa-laptop-code"></i> Портфолио</a></li>
+                    <li><a href="#reviews"><i class="fas fa-star"></i> Отзывы</a></li>
+                    <li><a href="#contact"><i class="fas fa-paper-plane"></i> Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Услуги -->
+        <section id="services">
+            <div class="services">
+                <h2><i class="fas fa-code"></i> Индивидуальная разработка</h2>
+                <div class="section-subtitle">Создаю современные, быстрые и эстетичные сайты «под ключ»</div>
+                <div class="service-grid">
+                    <div class="service-item">
+                        <div class="service-icon"><i class="fas fa-rocket"></i></div>
+                        <h3>Лендинги</h3>
+                        <p>Одностраничные сайты с высокой конверсией, адаптивным дизайном и анимацией. Идеально для
+                            запуска продуктов и акций.</p>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon"><i class="fas fa-id-card"></i></div>
+                        <h3>Сайты-визитки</h3>
+                        <p>Представление бизнеса, портфолио или личного бренда. Лаконично, стильно, с акцентом на ваши
+                            преимущества.</p>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon"><i class="fas fa-building"></i></div>
+                        <h3>Корпоративные сайты</h3>
+                        <p>Многостраничные проекты для компаний: структура, контакты, новости, формы обратной связи —
+                            всё для уверенного присутствия в сети.</p>
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem; color: #2563eb;">
+                    <i class="fas fa-clock"></i> Быстрая разработка · Адаптив · Чистый код
+                </div>
+            </div>
+        </section>
+
+        <!-- Портфолио -->
+        <section id="portfolio" style="display: none;">
+            <div class="portfolio">
+                <h2><i class="fas fa-images"></i> Избранные работы</h2>
+                <div class="section-subtitle">Реальные проекты, которые вдохновляют и работают</div>
+                <div class="portfolio-grid">
+                    <!-- Проект 1 -->
+                    <div class="portfolio-card">
+                        <img class="portfolio-img" src="dgd.png" alt="Фанатский сайт S.T.A.L.K.E.R">
+                        <div class="portfolio-info">
+                            <h3>⭐ S.T.A.L.K.E.R. Portal <span class="portfolio-badge">фан-проект</span></h3>
+                            <p>Атмосферный сайт с зоной отчуждения, новостями и медиатекой. Разработка заняла 6 дней,
+                                заказчик в восторге.</p>
+                        </div>
+                    </div>
+                    <!-- Проект 2 -->
+                    <div class="portfolio-card">
+                        <img class="portfolio-img" src="lybof.png" alt="Сайт-признание в любви">
+                        <div class="portfolio-info">
+                            <h3>💖 LoveStory <span class="portfolio-badge">романтичный</span></h3>
+                            <p>Уникальное интерактивное признание для девушки. Анимация, тёплые цвета,
+                                персонализированный контент.</p>
+                        </div>
+                    </div>
+                    <!-- Проект 3 -->
+                    <div class="portfolio-card">
+                        <img class="portfolio-img" src="pe.png" alt="Курсы по Python">
+                        <div class="portfolio-info">
+                            <h3>🐍 Python Mastery <span class="portfolio-badge">образование</span></h3>
+                            <p>Платформа с авторскими курсами по Python. Удобная структура, лендинг для записи и гайды.
+                                Срок: 1 неделя.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Дополнительный текст о качестве -->
+                <p style="margin-top: 2rem; text-align: center; opacity: 0.7;"><i class="fas fa-check-circle"></i>
+                    Каждый проект проходит ручное тестирование и адаптируется под любые устройства</p>
+            </div>
+        </section>
+
+        <!-- Отзывы (с настоящими именами и текстами) -->
+        <section id="reviews" style="display: none;">
+            <div class="reviews">
+                <h2><i class="fas fa-comment-dots"></i> Отзывы клиентов</h2>
+                <div class="section-subtitle">Тёплые слова от тех, кто уже доверил свой проект</div>
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <img src="https://sun9-6.userapi.com/s/v1/ig2/5f8nTPuN8QZQxHhErzPmGRw3sWFi3PVDCqSuJSVDD7MCl3RGs8ezeUWP3379BsbMGHr0M7r52ZO0dtaDl1k5atQf.jpg?quality=95&as=32x38,48x57,72x86,108x129,160x191,240x287,360x430,480x574,540x646,640x765,720x861,736x880&from=bu&cs=736x0"
+                            alt="Анна" class="review-photo">
+                        <div class="review-name">Арсений.Ф</div>
+                        <div class="review-text"> </div> <i>Я, как посетитель сайта:
+                            "Сайт про признание"
+                            Очень доволен. Нет, серьезно. Делать такие сайты надо уметь. Интерфейс совпадает по тону и
+                            цввету. Мне, как Арсению, очень понравилось. Рекомендую вам заказывать сайты у J</i>
+
+
+                    </div>
+        </section>
+
+        <!-- Контакты -->
+        <section id="contact" style="display: none;">
+            <div class="contact">
+                <h2><i class="fab fa-vk"></i> Давайте создадим ваш сайт</h2>
+                <p>Напишите мне во ВКонтакте — обсудим идеи, сроки и стоимость. Работаю честно и с любовью к деталям.
+                </p>
+                <a href="https://vk.com/v010126n" class="contact-btn" target="_blank">
+                    <i class="fab fa-vk"></i> Написать в VK
+                </a>
+                <div style="margin-top: 2rem; font-size: 0.85rem; opacity: 0.7;">
+                    <i class="fas fa-envelope"></i> Также доступен Telegram по запросу
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><i class="far fa-copyright"></i> 2026 Разработка небольших сайтов от J. Премиальный подход к каждому
+                проекту.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem;">Код, дизайн, забота о пользователе — всё в одном флаконе.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Современное переключение вкладок с сохранением стилей и иконок
+        document.addEventListener('DOMContentLoaded', function () {
+            const navLinks = document.querySelectorAll('nav a');
+            const sections = document.querySelectorAll('main section');
+
+            // Функция переключения секции
+            function switchToSection(sectionId, activeLink) {
+                sections.forEach(section => {
+                    if (section.id === sectionId) {
+                        section.style.display = 'block';
+                        section.classList.add('visible-section');
+                    } else {
+                        section.style.display = 'none';
+                        section.classList.remove('visible-section');
+                    }
+                });
+                // Обновляем активный класс у навигации
+                navLinks.forEach(link => link.classList.remove('active'));
+                if (activeLink) activeLink.classList.add('active');
+                // Прокрутка к началу секции (нежно)
+                const targetSection = document.getElementById(sectionId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+
+            // Обработчик кликов по ссылкам
+            navLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    // Проверяем существование секции
+                    if (document.getElementById(targetId)) {
+                        switchToSection(targetId, this);
+                        // Обновление history API для корректного отображения (опционально)
+                        history.pushState({ section: targetId }, '', `#${targetId}`);
+                    }
+                });
+            });
+
+            // Обработка начального якоря при загрузке страницы
+            const initialHash = window.location.hash.substring(1);
+            const validSections = ['services', 'portfolio', 'reviews', 'contact'];
+            let startSection = 'services';
+            let activeNav = null;
+
+            if (initialHash && validSections.includes(initialHash)) {
+                startSection = initialHash;
+                // поиск соответствующей ссылки
+                navLinks.forEach(link => {
+                    if (link.getAttribute('href').substring(1) === startSection) {
+                        activeNav = link;
+                    }
+                });
+            } else {
+                activeNav = document.querySelector('nav a[href="#services"]');
+            }
+
+            // Прячем все секции сначала, потом показываем нужную
+            sections.forEach(section => {
+                section.style.display = 'none';
+            });
+            if (activeNav) {
+                switchToSection(startSection, activeNav);
+            } else {
+                switchToSection('services', document.querySelector('nav a[href="#services"]'));
+            }
+
+            // Обработка кнопок назад/вперёд браузера
+            window.addEventListener('popstate', function (event) {
+                const hash = window.location.hash.substring(1);
+                let targetSection = 'services';
+                if (hash && validSections.includes(hash)) targetSection = hash;
+                let matchedLink = null;
+                navLinks.forEach(link => {
+                    if (link.getAttribute('href').substring(1) === targetSection) matchedLink = link;
+                });
+                if (matchedLink) switchToSection(targetSection, matchedLink);
+                else switchToSection('services', document.querySelector('nav a[href="#services"]'));
+            });
+        });
+    </script>
+</body>
+
+</html>
